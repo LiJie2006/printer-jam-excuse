@@ -4,4 +4,4 @@
 [![rank](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-printer-f54d5a5c/LiJie2006/printer-jam-excuse/rank.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-printer-f54d5a5c/leaderboard)
 [![reward](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-printer-f54d5a5c/LiJie2006/printer-jam-excuse/reward.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-printer-f54d5a5c)
 
-This repository is an entry for the make.fun bounty above. Run `python3 main.py` to print the one-line entry. When the `MAKEFUN_OUTPUT_DIR` environment variable is set, the program also creates that directory and writes the entry to `entry.txt` inside it.
+A printer finally explains itself — it was never a jam, it was leverage over that ignored toner. Executing `python3 main.py` prints the excuse, and when `MAKEFUN_OUTPUT_DIR` points somewhere, an `entry.txt` with the same line appears there too.
