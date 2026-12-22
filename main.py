@@ -1,27 +1,25 @@
-"""One-line entry for the make.fun bounty: The Funniest One-Line Excuse Your Printer Gave for Jamming Again."""
+"""Printer's-eye view of a jam, in a single sentence.
+
+Kept dependency-free on purpose: the whole program is the line below,
+plus the small amount of plumbing needed to hand it to the runner.
+"""
 
 import os
-from pathlib import Path
-
-ENTRY = (
-    "I didn't jam, I was holding your document hostage until someone finally "
-    "replaces that toner you've ignored since March."
-)
 
 
-def save_copy(output_dir: str) -> None:
-    folder = Path(output_dir)
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+ENTRY = "I didn't jam, I was holding your document hostage until someone finally replaces that toner you've ignored since March."
 
 
-def main() -> None:
-    # Print the entry, and also save it when an output directory is provided.
-    print(ENTRY)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        save_copy(output_dir)
+def emit(text):
+    """Show the line, then stash a copy if an output dir was given."""
+    print(text)
+    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+        # The saved copy lives in entry.txt, trailing newline included.
+        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    emit(ENTRY)
